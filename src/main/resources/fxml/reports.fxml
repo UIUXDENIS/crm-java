@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<!-- Pagina de Rapoarte și Export -->
+<!-- Proiect realizat de: Stici Denis -->
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="crm.controllers.ReportController">
+
+    <VBox spacing="0" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <!-- Header -->
+        <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="12">
+            <padding><Insets top="18" bottom="18" left="25" right="25"/></padding>
+            <Label text="📊 Rapoarte &amp; Export Date" styleClass="page-title-header"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblStatus" text="Pregătit." styleClass="status-label"/>
+        </HBox>
+
+        <!-- TabPane pentru rapoarte -->
+        <TabPane VBox.vgrow="ALWAYS" styleClass="report-tabs" tabClosingPolicy="UNAVAILABLE">
+
+            <!-- ====== TAB 1: Clienți și Tranzacții ====== -->
+            <Tab text="📋 Raport 1: Clienți">
+                <VBox spacing="12" styleClass="tab-content">
+                    <padding><Insets top="15" bottom="15" left="15" right="15"/></padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Lista clienților cu numărul și valoarea tranzacțiilor"
+                               styleClass="report-description"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="↻ Reîncarcă" styleClass="btn-secondary" onAction="#loadReport1"/>
+                    </HBox>
+
+                    <TableView fx:id="tableReport1" VBox.vgrow="ALWAYS" styleClass="data-table">
+                        <placeholder>
+                            <Label text="Se încarcă datele..." styleClass="table-placeholder"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- ====== TAB 2: Vânzări pe Manager ====== -->
+            <Tab text="💼 Raport 2: Manageri">
+                <VBox spacing="12" styleClass="tab-content">
+                    <padding><Insets top="15" bottom="15" left="15" right="15"/></padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Totalul vânzărilor și performanța fiecărui manager"
+                               styleClass="report-description"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="↻ Reîncarcă" styleClass="btn-secondary" onAction="#loadReport2"/>
+                    </HBox>
+
+                    <TableView fx:id="tableReport2" VBox.vgrow="ALWAYS" styleClass="data-table">
+                        <placeholder>
+                            <Label text="Se încarcă datele..." styleClass="table-placeholder"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- ====== TAB 3: Tranzacții după Status ====== -->
+            <Tab text="🔍 Raport 3: Tranzacții/Status">
+                <VBox spacing="12" styleClass="tab-content">
+                    <padding><Insets top="15" bottom="15" left="15" right="15"/></padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Tranzacții filtrate după status:" styleClass="report-description"/>
+                        <ComboBox fx:id="cmbStatusFilter" styleClass="combo-field" prefWidth="160"/>
+                        <Button text="Generează Raport" styleClass="btn-primary" onAction="#loadReport3"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <TableView fx:id="tableReport3" VBox.vgrow="ALWAYS" styleClass="data-table">
+                        <placeholder>
+                            <Label text="Selectați statusul și apăsați 'Generează Raport'."
+                                   styleClass="table-placeholder"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- ====== TAB 4: Sumar & Statistici ====== -->
+            <Tab text="📈 Sumar General">
+                <VBox spacing="12" styleClass="tab-content">
+                    <padding><Insets top="15" bottom="15" left="15" right="15"/></padding>
+
+                    <Label text="Statistici generale, Top 5 clienți și vânzări lunare"
+                           styleClass="report-description"/>
+
+                    <TextArea fx:id="txtReportSummary" VBox.vgrow="ALWAYS"
+                              editable="false" wrapText="false"
+                              styleClass="report-textarea"
+                              style="-fx-font-family: 'Courier New', monospace; -fx-font-size: 13px;"/>
+                </VBox>
+            </Tab>
+
+            <!-- ====== TAB 5: Export ====== -->
+            <Tab text="💾 Export Date">
+                <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+                    <content>
+                        <VBox spacing="20" styleClass="tab-content">
+                            <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+
+                            <Label text="Exportați datele din sistem în fișiere CSV sau TXT"
+                                   styleClass="report-description"/>
+                            <Separator/>
+
+                            <!-- Export individual -->
+                            <Label text="📄 Export Individual" styleClass="panel-title"/>
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <VBox styleClass="export-card" alignment="CENTER" spacing="10" prefWidth="200">
+                                    <padding><Insets top="20" bottom="20" left="15" right="15"/></padding>
+                                    <Label text="👥" style="-fx-font-size: 32px;"/>
+                                    <Label text="Export Clienți" styleClass="export-card-title"/>
+                                    <Label text="Fișier: clients.csv" styleClass="export-card-sub"/>
+                                    <Button text="📥 Exportă CSV" styleClass="btn-primary"
+                                            maxWidth="Infinity" onAction="#handleExportClients"/>
+                                </VBox>
+
+                                <VBox styleClass="export-card" alignment="CENTER" spacing="10" prefWidth="200">
+                                    <padding><Insets top="20" bottom="20" left="15" right="15"/></padding>
+                                    <Label text="👤" style="-fx-font-size: 32px;"/>
+                                    <Label text="Export Manageri" styleClass="export-card-title"/>
+                                    <Label text="Fișier: managers.csv" styleClass="export-card-sub"/>
+                                    <Button text="📥 Exportă CSV" styleClass="btn-primary"
+                                            maxWidth="Infinity" onAction="#handleExportManagers"/>
+                                </VBox>
+
+                                <VBox styleClass="export-card" alignment="CENTER" spacing="10" prefWidth="200">
+                                    <padding><Insets top="20" bottom="20" left="15" right="15"/></padding>
+                                    <Label text="💳" style="-fx-font-size: 32px;"/>
+                                    <Label text="Export Tranzacții" styleClass="export-card-title"/>
+                                    <Label text="Fișier: transactions.csv" styleClass="export-card-sub"/>
+                                    <Button text="📥 Exportă CSV" styleClass="btn-primary"
+                                            maxWidth="Infinity" onAction="#handleExportTransactions"/>
+                                </VBox>
+
+                                <VBox styleClass="export-card" alignment="CENTER" spacing="10" prefWidth="200">
+                                    <padding><Insets top="20" bottom="20" left="15" right="15"/></padding>
+                                    <Label text="📊" style="-fx-font-size: 32px;"/>
+                                    <Label text="Export Rapoarte" styleClass="export-card-title"/>
+                                    <Label text="Fișier: reports.txt" styleClass="export-card-sub"/>
+                                    <Button text="📥 Exportă TXT" styleClass="btn-success"
+                                            maxWidth="Infinity" onAction="#handleExportReports"/>
+                                </VBox>
+                            </HBox>
+
+                            <Separator/>
+
+                            <!-- Export complet -->
+                            <Label text="📦 Export Complet" styleClass="panel-title"/>
+                            <VBox styleClass="export-full-card" spacing="12">
+                                <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+                                <Label text="Exportați toate datele dintr-o dată într-un dosar selectat."
+                                       styleClass="card-text" wrapText="true"/>
+                                <Label text="Vor fi create: clients.csv, managers.csv, transactions.csv, reports.txt"
+                                       styleClass="card-text-sm"/>
+                                <Button text="📦 Exportă Tot (4 fișiere)" styleClass="btn-primary-lg"
+                                        prefWidth="280" onAction="#handleExportAll"/>
+                            </VBox>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </Tab>
+
+        </TabPane>
+    </VBox>
+</AnchorPane>

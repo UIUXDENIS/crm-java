@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<!-- Pagina Despre Aplicație -->
+<!-- Proiect realizat de: Stici Denis -->
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1">
+
+    <ScrollPane fitToWidth="true" fitToHeight="true"
+                AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
+                styleClass="scroll-pane">
+        <content>
+            <VBox spacing="24" styleClass="page-content">
+                <padding><Insets top="30" right="40" bottom="40" left="40"/></padding>
+
+                <!-- Titlu -->
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="ℹ️ Despre Aplicație" styleClass="page-title"/>
+                </HBox>
+
+                <!-- Card principal autor -->
+                <VBox styleClass="about-hero-card" alignment="CENTER" spacing="12">
+                    <padding><Insets top="35" bottom="35" left="30" right="30"/></padding>
+                    <Label text="⚡ CRM System" styleClass="about-app-name"/>
+                    <Label text="Sistem de Gestionare a Relațiilor cu Clienții"
+                           styleClass="about-app-subtitle"/>
+                    <Separator style="-fx-padding: 10 0 10 0;"/>
+                    <Label text="Lucrare practică de instruire" styleClass="about-label"/>
+                    <Label text="Autor: Stici Denis" styleClass="about-student-name"/>
+                    <Label text="Specialitatea: Informatică" styleClass="about-label"/>
+                </VBox>
+
+                <!-- Detalii proiect -->
+                <HBox spacing="20">
+                    <VBox styleClass="info-card" HBox.hgrow="ALWAYS" spacing="10">
+                        <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+                        <Label text="📋 Descrierea Proiectului" styleClass="card-title"/>
+                        <Separator/>
+                        <Label text="Aplicația CRM implementează un sistem complet de gestionare a relațiilor cu clienții, inclusiv:" styleClass="card-text" wrapText="true"/>
+                        <Label text="• Gestionarea clienților cu tipuri VIP, Premium, Regular" styleClass="card-feature"/>
+                        <Label text="• Gestionarea managerilor pe departamente" styleClass="card-feature"/>
+                        <Label text="• Înregistrarea și urmărirea tranzacțiilor" styleClass="card-feature"/>
+                        <Label text="• Generarea rapoartelor de vânzări" styleClass="card-feature"/>
+                        <Label text="• Exportul datelor în CSV și TXT" styleClass="card-feature"/>
+                        <Label text="• Validarea completă a datelor introduse" styleClass="card-feature"/>
+                    </VBox>
+
+                    <VBox styleClass="info-card" HBox.hgrow="ALWAYS" spacing="10">
+                        <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+                        <Label text="🏗️ Concepte OOP Implementate" styleClass="card-title"/>
+                        <Separator/>
+                        <Label text="Moștenire:" styleClass="card-label"/>
+                        <Label text="  Client extends Person" styleClass="card-text-sm"/>
+                        <Label text="  Manager extends Person" styleClass="card-text-sm"/>
+                        <Label text="Polimorfism:" styleClass="card-label"/>
+                        <Label text="  Person.getRole() — metodă abstractă" styleClass="card-text-sm"/>
+                        <Label text="  Client returnează 'Client'" styleClass="card-text-sm"/>
+                        <Label text="  Manager returnează 'Manager'" styleClass="card-text-sm"/>
+                        <Label text="Interfețe:" styleClass="card-label"/>
+                        <Label text="  Exportable → ExportService" styleClass="card-text-sm"/>
+                        <Label text="Enum-uri:" styleClass="card-label"/>
+                        <Label text="  ClientType: REGULAR, PREMIUM, VIP" styleClass="card-text-sm"/>
+                        <Label text="  TransactionStatus: PENDING, COMPLETED, CANCELED" styleClass="card-text-sm"/>
+                        <Label text="Colecții:" styleClass="card-label"/>
+                        <Label text="  List&lt;Client&gt;, List&lt;Manager&gt;, List&lt;Transaction&gt;" styleClass="card-text-sm"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Structura bazei de date -->
+                <VBox styleClass="info-card" spacing="10">
+                    <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+                    <Label text="🗄️ Schema Bazei de Date (SQLite)" styleClass="card-title"/>
+                    <Separator/>
+                    <HBox spacing="20">
+                        <VBox HBox.hgrow="ALWAYS" spacing="4">
+                            <Label text="Tabelul clients:" styleClass="card-label"/>
+                            <Label text="  id_client, name, phone, email, company, client_type, created_at" styleClass="card-text-sm" wrapText="true"/>
+                        </VBox>
+                        <VBox HBox.hgrow="ALWAYS" spacing="4">
+                            <Label text="Tabelul managers:" styleClass="card-label"/>
+                            <Label text="  id_manager, name, phone, email, department" styleClass="card-text-sm"/>
+                        </VBox>
+                        <VBox HBox.hgrow="ALWAYS" spacing="4">
+                            <Label text="Tabelul transactions:" styleClass="card-label"/>
+                            <Label text="  id_transaction, id_client (FK), id_manager (FK), amount, status, transaction_date, description" styleClass="card-text-sm" wrapText="true"/>
+                        </VBox>
+                    </HBox>
+                    <Label text="Relații: Un client poate avea mai multe tranzacții. Un manager poate gestiona mai multe tranzacții. Cheile străine cu CASCADE DELETE." styleClass="card-text" wrapText="true"/>
+                </VBox>
+
+                <!-- Versiune si footer -->
+                <VBox alignment="CENTER" spacing="6" styleClass="about-footer">
+                    <padding><Insets top="15" bottom="15"/></padding>
+                    <Label text="CRM System v1.0 — 2024" styleClass="footer-text"/>
+                    <Label text="Realizat de: Stici Denis" styleClass="footer-text"/>
+                    <Label text="Limbaj: Java 17 | Interfață: JavaFX | Baza de date: SQLite"
+                           styleClass="footer-text-sm"/>
+                </VBox>
+
+            </VBox>
+        </content>
+    </ScrollPane>
+
+</AnchorPane>

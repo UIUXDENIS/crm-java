@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<!-- Pagina de gestionare a Clienților -->
+<!-- Proiect realizat de: Stici Denis -->
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="crm.controllers.ClientController">
+
+    <VBox spacing="0" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <!-- Header pagină -->
+        <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="12">
+            <padding><Insets top="18" bottom="18" left="25" right="25"/></padding>
+            <Label text="👥 Gestionare Clienți" styleClass="page-title-header"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblStatus" text="Pregătit." styleClass="status-label"/>
+        </HBox>
+
+        <HBox VBox.vgrow="ALWAYS" spacing="0">
+
+            <!-- ====== PANOUL STÂNG - Formular ====== -->
+            <VBox styleClass="form-panel" prefWidth="320" spacing="14">
+                <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+
+                <Label text="📝 Date Client" styleClass="panel-title"/>
+                <Separator/>
+
+                <VBox spacing="6">
+                    <Label text="Nume *" styleClass="field-label"/>
+                    <TextField fx:id="txtName" promptText="ex: Ion Popescu" styleClass="text-field"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Telefon *" styleClass="field-label"/>
+                    <TextField fx:id="txtPhone" promptText="ex: 069123456" styleClass="text-field"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Email *" styleClass="field-label"/>
+                    <TextField fx:id="txtEmail" promptText="ex: ion@email.com" styleClass="text-field"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Companie *" styleClass="field-label"/>
+                    <TextField fx:id="txtCompany" promptText="ex: TechSoft SRL" styleClass="text-field"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Tip Client *" styleClass="field-label"/>
+                    <ComboBox fx:id="cmbClientType" maxWidth="Infinity" styleClass="combo-field"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Data Înregistrării" styleClass="field-label"/>
+                    <DatePicker fx:id="dpCreatedAt" maxWidth="Infinity" styleClass="date-field"/>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <!-- Butoane CRUD -->
+                <VBox spacing="8">
+                    <Button text="💾 Salvează" styleClass="btn-primary" maxWidth="Infinity"
+                            onAction="#handleSave"/>
+                    <Button text="🗑️ Șterge" styleClass="btn-danger" maxWidth="Infinity"
+                            onAction="#handleDelete"/>
+                    <Button text="✖ Golește Formular" styleClass="btn-secondary" maxWidth="Infinity"
+                            onAction="#handleClear"/>
+                </VBox>
+            </VBox>
+
+            <!-- ====== PANOUL DREPT - Tabel ====== -->
+            <VBox VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS" spacing="10" styleClass="table-panel">
+                <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+
+                <!-- Bara de căutare și filtrare -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <TextField fx:id="txtSearch" promptText="🔍 Caută după nume sau telefon..."
+                               styleClass="search-field" HBox.hgrow="ALWAYS"
+                               onAction="#handleSearch"/>
+                    <Button text="Caută" styleClass="btn-primary" onAction="#handleSearch"/>
+
+                    <ComboBox fx:id="cmbFilterType" styleClass="combo-field" promptText="Tip Client"/>
+                    <Button text="Filtrează" styleClass="btn-secondary" onAction="#handleFilter"/>
+                    <Button text="Toți" styleClass="btn-outline" onAction="#handleShowAll"/>
+                </HBox>
+
+                <!-- Tabel clienți -->
+                <TableView fx:id="tableClients" VBox.vgrow="ALWAYS" styleClass="data-table">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colName" text="Nume" prefWidth="180"/>
+                        <TableColumn fx:id="colPhone" text="Telefon" prefWidth="120"/>
+                        <TableColumn fx:id="colEmail" text="Email" prefWidth="200"/>
+                        <TableColumn fx:id="colCompany" text="Companie" prefWidth="160"/>
+                        <TableColumn fx:id="colType" text="Tip Client" prefWidth="110"/>
+                        <TableColumn fx:id="colCreatedAt" text="Data Înreg." prefWidth="120"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Nu există clienți înregistrați." styleClass="table-placeholder"/>
+                    </placeholder>
+                </TableView>
+
+                <!-- Hint -->
+                <Label text="💡 Click pe un rând pentru a edita. Câmpurile marcate cu * sunt obligatorii."
+                       styleClass="hint-label"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</AnchorPane>

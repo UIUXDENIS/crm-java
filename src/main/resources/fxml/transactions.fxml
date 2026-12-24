@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<!-- Pagina de gestionare a Tranzacțiilor -->
+<!-- Proiect realizat de: Stici Denis -->
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="crm.controllers.TransactionController">
+
+    <VBox spacing="0" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <!-- Header -->
+        <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="12">
+            <padding><Insets top="18" bottom="18" left="25" right="25"/></padding>
+            <Label text="💳 Gestionare Tranzacții" styleClass="page-title-header"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblTotalAmount" text="Total finalizate: 0.00 MDL" styleClass="total-label"/>
+            <Label fx:id="lblStatus" text="Pregătit." styleClass="status-label"/>
+        </HBox>
+
+        <HBox VBox.vgrow="ALWAYS" spacing="0">
+
+            <!-- ====== FORMULAR ====== -->
+            <VBox styleClass="form-panel" prefWidth="340" spacing="12">
+                <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+
+                <Label text="📝 Date Tranzacție" styleClass="panel-title"/>
+                <Separator/>
+
+                <VBox spacing="5">
+                    <Label text="Client *" styleClass="field-label"/>
+                    <ComboBox fx:id="cmbClient" maxWidth="Infinity" styleClass="combo-field"
+                              promptText="Selectați clientul..."/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Manager *" styleClass="field-label"/>
+                    <ComboBox fx:id="cmbManager" maxWidth="Infinity" styleClass="combo-field"
+                              promptText="Selectați managerul..."/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Sumă (MDL) *" styleClass="field-label"/>
+                    <TextField fx:id="txtAmount" promptText="ex: 5000.00" styleClass="text-field"/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Status *" styleClass="field-label"/>
+                    <ComboBox fx:id="cmbStatus" maxWidth="Infinity" styleClass="combo-field"/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Data Tranzacției *" styleClass="field-label"/>
+                    <DatePicker fx:id="dpDate" maxWidth="Infinity" styleClass="date-field"/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Descriere" styleClass="field-label"/>
+                    <TextArea fx:id="txtDescription" promptText="Descriere opțională..."
+                              styleClass="text-area" prefRowCount="3" wrapText="true"/>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <VBox spacing="8">
+                    <Button text="💾 Salvează" styleClass="btn-primary" maxWidth="Infinity"
+                            onAction="#handleSave"/>
+                    <Button text="🗑️ Șterge" styleClass="btn-danger" maxWidth="Infinity"
+                            onAction="#handleDelete"/>
+                    <Button text="✖ Golește Formular" styleClass="btn-secondary" maxWidth="Infinity"
+                            onAction="#handleClear"/>
+                </VBox>
+            </VBox>
+
+            <!-- ====== TABEL + FILTRE ====== -->
+            <VBox VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS" spacing="10" styleClass="table-panel">
+                <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+
+                <!-- Filtrare rând 1: Status + Manager -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Status:" styleClass="filter-label"/>
+                    <ComboBox fx:id="cmbFilterStatus" styleClass="combo-field" prefWidth="150"/>
+                    <Button text="Aplică" styleClass="btn-secondary" onAction="#handleFilterStatus"/>
+
+                    <Label text="Manager:" styleClass="filter-label"/>
+                    <ComboBox fx:id="cmbFilterManager" styleClass="combo-field" prefWidth="200"/>
+                    <Button text="Aplică" styleClass="btn-secondary" onAction="#handleFilterManager"/>
+
+                    <Button text="Toți" styleClass="btn-outline" onAction="#handleShowAll"/>
+                </HBox>
+
+                <!-- Filtrare rând 2: Dată + Sumă -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="De la:" styleClass="filter-label"/>
+                    <DatePicker fx:id="dpFilterFrom" prefWidth="140" styleClass="date-field"/>
+                    <Label text="Până la:" styleClass="filter-label"/>
+                    <DatePicker fx:id="dpFilterTo" prefWidth="140" styleClass="date-field"/>
+                    <Button text="Filtrează Data" styleClass="btn-secondary" onAction="#handleFilterDate"/>
+
+                    <Label text="Sumă:" styleClass="filter-label"/>
+                    <TextField fx:id="txtMinAmount" promptText="Min" prefWidth="80" styleClass="text-field"/>
+                    <Label text="—" styleClass="filter-label"/>
+                    <TextField fx:id="txtMaxAmount" promptText="Max" prefWidth="80" styleClass="text-field"/>
+                    <Button text="Filtrează Sumă" styleClass="btn-secondary" onAction="#handleFilterAmount"/>
+                </HBox>
+
+                <!-- Tabel tranzacții -->
+                <TableView fx:id="tableTransactions" VBox.vgrow="ALWAYS" styleClass="data-table">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colClient" text="Client" prefWidth="160"/>
+                        <TableColumn fx:id="colManager" text="Manager" prefWidth="160"/>
+                        <TableColumn fx:id="colAmount" text="Sumă (MDL)" prefWidth="120"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="110"/>
+                        <TableColumn fx:id="colDate" text="Data" prefWidth="110"/>
+                        <TableColumn fx:id="colDescription" text="Descriere" prefWidth="200"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Nu există tranzacții înregistrate." styleClass="table-placeholder"/>
+                    </placeholder>
+                </TableView>
+
+                <Label text="💡 Click pe un rând pentru a edita tranzacția selectată."
+                       styleClass="hint-label"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</AnchorPane>

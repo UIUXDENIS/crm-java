@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<!-- Fereastra principală cu meniu lateral -->
+<!-- Proiect realizat de: Stici Denis -->
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="crm.controllers.MainController"
+            prefWidth="1280" prefHeight="800"
+            styleClass="root-pane">
+
+    <!-- ====== SIDEBAR STÂNGA ====== -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220" spacing="4">
+            <padding><Insets top="0" bottom="20" left="0" right="0"/></padding>
+
+            <!-- Logo / Titlu -->
+            <VBox styleClass="sidebar-header" alignment="CENTER">
+                <padding><Insets top="25" bottom="25" left="10" right="10"/></padding>
+                <Label text="⚡ CRM System" styleClass="sidebar-title"/>
+                <Label text="Stici Denis" styleClass="sidebar-subtitle"/>
+            </VBox>
+
+            <!-- Separator -->
+            <Separator styleClass="sidebar-separator"/>
+            <Label text="NAVIGARE" styleClass="sidebar-section-label">
+                <VBox.margin><Insets top="10" left="15" bottom="4"/></VBox.margin>
+            </Label>
+
+            <!-- Butoane navigare -->
+            <Button fx:id="btnDashboard"
+                    text="🏠  Dashboard"
+                    styleClass="nav-btn-active"
+                    maxWidth="Infinity"
+                    onAction="#handleDashboard">
+                <VBox.margin><Insets left="10" right="10"/></VBox.margin>
+            </Button>
+
+            <Button fx:id="btnClients"
+                    text="👥  Clienți"
+                    styleClass="nav-btn"
+                    maxWidth="Infinity"
+                    onAction="#handleClients">
+                <VBox.margin><Insets left="10" right="10"/></VBox.margin>
+            </Button>
+
+            <Button fx:id="btnManagers"
+                    text="👤  Manageri"
+                    styleClass="nav-btn"
+                    maxWidth="Infinity"
+                    onAction="#handleManagers">
+                <VBox.margin><Insets left="10" right="10"/></VBox.margin>
+            </Button>
+
+            <Button fx:id="btnTransactions"
+                    text="💳  Tranzacții"
+                    styleClass="nav-btn"
+                    maxWidth="Infinity"
+                    onAction="#handleTransactions">
+                <VBox.margin><Insets left="10" right="10"/></VBox.margin>
+            </Button>
+
+            <Button fx:id="btnReports"
+                    text="📊  Rapoarte &amp; Export"
+                    styleClass="nav-btn"
+                    maxWidth="Infinity"
+                    onAction="#handleReports">
+                <VBox.margin><Insets left="10" right="10"/></VBox.margin>
+            </Button>
+
+            <!-- Spațiu flexibil -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Separator styleClass="sidebar-separator">
+                <VBox.margin><Insets bottom="8"/></VBox.margin>
+            </Separator>
+
+            <Button fx:id="btnAbout"
+                    text="ℹ️  Despre Aplicație"
+                    styleClass="nav-btn"
+                    maxWidth="Infinity"
+                    onAction="#handleAbout">
+                <VBox.margin><Insets left="10" right="10" bottom="10"/></VBox.margin>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- ====== ZONA PRINCIPALĂ DE CONȚINUT ====== -->
+    <center>
+        <AnchorPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+
+</BorderPane>
